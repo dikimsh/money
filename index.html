@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>가계부 앱</title>
+    <meta name="viewport" content="width=340, height=580, initial-scale=1.0">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div id="app-root">
+        <!-- 상단 요약 현황 -->
+        <section id="summary-area">
+            <div class="summary-row" id="income"><span class="summary-label">총수입:</span><span class="summary-number" id="total-income">0</span></div>
+            <div class="summary-row" id="expense"><span class="summary-label">총지출:</span><span class="summary-number" id="total-expense">0</span></div>
+            <div class="summary-row" id="balance"><span class="summary-label">잔액:</span><span class="summary-number" id="total-balance">0</span></div>
+        </section>
+
+        <!-- 입력 행 -->
+        <section id="input-row">
+            <input type="text" class="date-picker" id="input-date" readonly value="" style="width:46px; min-width:46px; max-width:46px;"/>
+            <select id="input-type" style="width:46px; min-width:46px; max-width:46px;">
+                <option value="income">수입</option>
+                <option value="expense">지출</option>
+            </select>
+            <input type="text" id="input-desc" maxlength="20" placeholder="내역" style="width:90px; ime-mode:active;"/>
+            <input type="text" id="input-amount" maxlength="11" placeholder="금액" style="width:100px; text-align:right;"/>
+            <button id="save-btn" style="width:46px; min-width:46px; max-width:46px;">저장</button>
+        </section>
+
+        <!-- 내역 리스트 영역 -->
+        <section id="history-list">
+            <!-- 저장된 내역들이 표시됨 -->
+        </section>
+
+        <!-- 하단 버튼 영역 -->
+        <footer id="footer-area">
+            <button id="load-btn">불러오기</button>
+            <button id="file-save-btn">저장하기</button>
+            <div id="file-list-modal" style="display:none;"></div>
+        </footer>
+    </div>
+    <div id="calendar-modal" style="display:none"></div>
+    <script src="./app.js"></script>
+</body>
+</html>

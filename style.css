@@ -1,0 +1,339 @@
+body {
+    margin: 0;
+    padding: 0;
+    background: #23272d;
+    color: #fff;
+    font-family: sans-serif;
+}
+#app-root {
+    width: 340px;
+    height: 580px;
+    background: #23272d;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #444;
+    box-sizing: border-box;
+}
+#summary-area {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #23272d;
+    padding-top: 12px;
+    padding-bottom: 8px;
+}
+.summary-row {
+    font-size: 17px;
+    line-height: 1.6;
+    height: 24px;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+}
+.summary-label {
+    flex: 0 0 auto;
+    text-align: left;
+    color: #fff;
+}
+.summary-number {
+    font-size: 17px;
+    font-weight: bold;
+    color: #fff;
+    min-width: 120px;
+    flex: 1 1 auto;
+    text-align: right;
+    display: inline-block;
+    margin-left: 2px;
+}
+#input-row {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    background: #23272d;
+    position: sticky;
+    top: 78px;
+    z-index: 9;
+    padding-bottom: 6px;
+}
+#input-row input,
+#input-row select,
+#input-row button {
+    font-size: 15px;
+    height: 31px;
+    box-sizing: border-box;
+    border: 1px solid #666;
+    border-radius: 4px;
+    background: #23272d;
+    color: #fff;
+}
+#input-row input.date-picker, #input-row select, #input-row button {
+    width: 46px !important;
+    min-width: 46px !important;
+    max-width: 46px !important;
+    padding-left: 0;
+    padding-right: 0;
+    text-align: center;
+}
+#input-row button {
+    background: #333;
+    border: 1px solid #888;
+    font-weight: bold;
+    cursor: pointer;
+    color: #fff;
+}
+#input-row select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background: #23272d;
+}
+#history-list {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    max-height: calc(580px - 24px*3 - 31px - 86px);
+    margin-bottom: 0;
+    padding-top: 0;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+#history-list::-webkit-scrollbar {
+    display: none !important;
+}
+.history-row {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+.history-row .his-date,
+.history-row .edit-date,
+.history-row .his-type,
+.history-row .edit-type,
+.history-row .his-btn,
+.history-row button.edit-btn {
+    width: 46px !important;
+    min-width: 46px !important;
+    max-width: 46px !important;
+    height: 31px;
+    box-sizing: border-box;
+    text-align: center;
+    padding: 0;
+    font-size: 15px;
+    background: #23272d;
+    color: #fff;
+    border: 1px solid #666;
+}
+.history-row .his-desc,
+.history-row .edit-desc {
+    width: 90px !important;
+    min-width: 90px !important;
+    max-width: 90px !important;
+    height: 31px;
+    font-size: 15px;
+    text-align: left;
+    padding: 0 8px;
+    box-sizing: border-box;
+    background: #23272d;
+    color: #fff;
+    border: 1px solid #666;
+}
+.history-row .his-amount,
+.history-row .edit-amount {
+    width: 100px !important;
+    min-width: 100px !important;
+    max-width: 100px !important;
+    height: 31px;
+    font-size: 15px;
+    text-align: right;
+    padding: 0 8px;
+    box-sizing: border-box;
+    background: #23272d;
+    color: #fff;
+    border: 1px solid #666;
+}
+.history-row .his-btn,
+.history-row button.edit-btn {
+    background: #333;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #fff;
+    height: 31px;
+    min-width: 46px;
+    max-width: 46px;
+    width: 46px !important;
+    margin: 0;
+    box-sizing: border-box;
+    padding: 0;
+}
+#footer-area {
+    position: sticky;
+    left: 0;
+    bottom: 0;
+    width: 340px;
+    height: 60px;
+    background: #23272d;
+    margin-top: 0;
+    border-top: 1px solid #444;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    z-index: 99;
+    gap: 12px;
+}
+#footer-area button {
+    font-size: 17px;
+    font-weight: bold;
+    width: 140px;
+    height: 48px;
+    background: #333;
+    color: #fff;
+    border: 1px solid #888;
+    border-radius: 6px;
+    cursor: pointer;
+}
+/* 달력 모달 등 기타 요소도 흰글씨/진한회색 */
+#calendar-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(30,30,33,0.88);
+    z-index: 1200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.calendar {
+    background: #23272d;
+    border: 1px solid #888;
+    border-radius: 6px;
+    padding: 14px 12px 10px 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.25);
+}
+.calendar .calendar-header {
+    font-size: 15px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 7px;
+}
+.calendar-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 34px);
+    margin-bottom: 3px;
+    padding-bottom: 2px;
+    font-size: 15px;
+    color: #eee;
+    text-align: center;
+    letter-spacing: 0;
+    height: 28px;
+    align-items: center;
+}
+.calendar-weekdays span {
+    display: inline-block;
+    width: 34px;
+    text-align: center;
+    font-size: 15px;
+    line-height: 28px;
+    margin: 0;
+    padding: 0;
+    color: #ddd;
+}
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, 34px);
+    gap: 0px;
+    margin-bottom: 3px;
+}
+.calendar-days div {
+    font-size: 15px;
+    height: 28px;
+    width: 34px;
+    text-align: center;
+    line-height: 28px;
+    border-radius: 50%;
+    color: #fff;
+    cursor: pointer;
+    background: none;
+    margin: 0;
+    padding: 0;
+}
+.calendar-days .today {
+    background: #444;
+    color: #fff;
+    font-weight: bold;
+}
+.calendar-days .selected {
+    background: #aaa;
+    color: #fff;
+    font-weight: bold;
+}
+.calendar-days .not-this-month {
+    color: #444;
+    cursor: default;
+}
+#file-list-modal {
+    position: fixed;
+    left: 0; right: 0; top: 0; bottom: 0;
+    z-index: 1110;
+    background: rgba(20,20,20,0.30);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+#file-list-modal .file-list-box {
+    background: #23272d;
+    color: #fff;
+    padding: 18px 18px 14px 18px;
+    border-radius: 10px;
+    box-shadow: 0 3px 14px #111a;
+    min-width: 200px;
+}
+#file-list-modal h3 {
+    margin-top: 0;
+    margin-bottom: 13px;
+    font-size: 17px;
+    font-weight: bold;
+    color: #fff;
+}
+#file-list-modal ul {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+#file-list-modal li {
+    margin: 6px 0;
+}
+#file-list-modal button.file-select-btn {
+    font-size: 15px;
+    width: 132px;
+    margin: 4px 0;
+    background: #444;
+    color: #fff;
+    border: 1px solid #bbb;
+    padding: 5px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    text-align: left;
+}
+#file-list-modal button.file-select-btn.selected {
+    background: #888;
+    color: #fff;
+}
+#file-list-modal .file-list-cancel {
+    margin-top: 10px;
+    font-size: 15px;
+    color: #ccc;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-decoration: underline;
+}
